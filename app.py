@@ -15,8 +15,10 @@ from core import (
 app = Flask(__name__)
 
 
-secret_key = os.urandom(24)
-app.secret_key = secret_key
+secret_key = os.environ.get("SECRET_KEY")
+if os.environ.get("VERCEL") and not secret_key:
+    raise RuntimeError("Set SECRET_KEY in the Vercel project environment variables.")
+app.secret_key = secret_key or os.urandom(24)
 
 
 @app.route("/")
